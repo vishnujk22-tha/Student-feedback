@@ -1,0 +1,178 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #e0eaff, #f5eaff);
+    min-height: 100vh;
+    padding: 30px 15px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.container {
+    background: white;
+    width: 100%;
+    max-width: 480px;
+    padding: 35px;
+    border-radius: 18px;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.10);
+    text-align: center;
+}
+
+.wide {
+    max-width: 750px;
+}
+
+.logo {
+    font-size: 50px;
+    margin-bottom: 15px;
+}
+
+h1 {
+    color: #243b75;
+    margin-bottom: 12px;
+}
+
+h3 {
+    color: #333;
+}
+
+.subtitle {
+    color: #777;
+    line-height: 1.7;
+    margin-bottom: 25px;
+}
+
+.feedback-form {
+    text-align: left;
+}
+
+label {
+    display: block;
+    margin: 18px 0 8px;
+    font-weight: bold;
+    color: #333;
+}
+
+input,
+select,
+textarea {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 15px;
+    background: white;
+    font-family: Arial, sans-serif;
+}
+
+textarea {
+    resize: vertical;
+}
+
+button,
+.main-button {
+    display: block;
+    width: 100%;
+    padding: 14px;
+    margin-top: 25px;
+    background: #3457d5;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: bold;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+button:hover,
+.main-button:hover {
+    background: #243b99;
+}
+
+.subject-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    margin-top: 25px;
+}
+
+.subject-card {
+    background: #f3f5ff;
+    border: 1px solid #e0e5ff;
+    border-radius: 12px;
+    padding: 20px 10px;
+    text-decoration: none;
+    color: #243b75;
+    transition: 0.2s;
+}
+
+.subject-card:hover {
+    background: #e3eaff;
+    transform: translateY(-3px);
+}
+
+.subject-icon {
+    font-size: 30px;
+}
+
+.subject-card h3 {
+    margin: 12px 0;
+}
+
+.completed {
+    color: green;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.pending {
+    color: #3457d5;
+    font-size: 13px;
+}
+
+.progress {
+    margin-top: 25px;
+    font-weight: bold;
+    color: #3457d5;
+}
+
+.back-link {
+    display: inline-block;
+    margin-top: 20px;
+    color: #3457d5;
+    text-decoration: none;
+}
+
+.success-icon {
+    background: #e1f8e8;
+    color: green;
+    width: 75px;
+    height: 75px;
+    line-height: 75px;
+    border-radius: 50%;
+    font-size: 40px;
+    margin: 0 auto 20px;
+}
+
+.success-box p {
+    margin: 15px 0;
+    color: #666;
+}
+
+@media (max-width: 450px) {
+    .container {
+        padding: 25px 18px;
+    }
+
+    .subject-grid {
+        grid-template-columns: 1fr;
+    }
+}

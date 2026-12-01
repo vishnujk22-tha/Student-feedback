@@ -1,0 +1,115 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Subject Feedback</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+
+    <h1 id="subjectTitle">Subject Feedback</h1>
+    <p class="subtitle">Please share your feedback</p>
+
+    <form id="feedbackForm">
+
+        <label>1. How well did you understand the subject?</label>
+        <select name="understanding" required>
+            <option value="">Select Rating</option>
+            <option>Excellent</option>
+            <option>Very Good</option>
+            <option>Good</option>
+            <option>Average</option>
+            <option>Needs Improvement</option>
+        </select>
+
+        <label>2. How clear was the explanation?</label>
+        <select name="explanation" required>
+            <option value="">Select Rating</option>
+            <option>Excellent</option>
+            <option>Very Good</option>
+            <option>Good</option>
+            <option>Average</option>
+            <option>Needs Improvement</option>
+        </select>
+
+        <label>3. Are you satisfied with the teaching?</label>
+        <select name="teaching" required>
+            <option value="">Select Rating</option>
+            <option>Excellent</option>
+            <option>Very Good</option>
+            <option>Good</option>
+            <option>Average</option>
+            <option>Needs Improvement</option>
+        </select>
+
+        <label>4. Overall subject rating</label>
+        <select name="overall" required>
+            <option value="">Select Rating</option>
+            <option>Excellent</option>
+            <option>Very Good</option>
+            <option>Good</option>
+            <option>Average</option>
+            <option>Needs Improvement</option>
+        </select>
+
+        <label>5. Suggestions / Comments</label>
+        <textarea
+            name="suggestions"
+            rows="4"
+            placeholder="Write your suggestions here..."
+        ></textarea>
+
+        <button type="submit">Submit Feedback</button>
+
+    </form>
+
+    <a href="subjects.html" class="back-link">
+        ← Back to Subjects
+    </a>
+
+</div>
+
+<script>
+
+if (!sessionStorage.getItem("rollNumber")) {
+    window.location.href = "index.html";
+}
+
+const params = new URLSearchParams(window.location.search);
+const number = Number(params.get("subject"));
+
+if (!Number.isInteger(number) || number < 1 || number > 7) {
+    window.location.href = "subjects.html";
+}
+
+const subject = "Subject " + number;
+
+document.getElementById("subjectTitle").textContent =
+    subject + " Feedback";
+
+document.getElementById("feedbackForm").addEventListener("submit", function(e) {
+
+    e.preventDefault();
+
+    let completed = JSON.parse(
+        sessionStorage.getItem("completed") || "[]"
+    );
+
+    if (!completed.includes(number)) {
+        completed.push(number);
+    }
+
+    sessionStorage.setItem("completed", JSON.stringify(completed));
+
+    window.location.href = "subjects.html";
+
+});
+
+</script>
+
+</body>
+</html>

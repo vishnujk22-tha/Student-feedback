@@ -1,0 +1,101 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Select Subject</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container wide">
+
+    <h1>Select Your Subject</h1>
+
+    <p class="subtitle">
+        Roll Number: <span id="roll"></span>
+        <br>
+        Year: <span id="year"></span>
+    </p>
+
+    <h3>Give Feedback for Each Subject</h3>
+
+    <div class="subject-grid" id="subjectList"></div>
+
+    <p class="progress" id="progress"></p>
+
+    <button id="finishButton" style="display:none">
+        Finish Feedback
+    </button>
+
+</div>
+
+<script>
+if (!sessionStorage.getItem("rollNumber")) {
+    window.location.href = "index.html";
+}
+
+const subjects = [
+    "Subject 1",
+    "Subject 2",
+    "Subject 3",
+    "Subject 4",
+    "Subject 5",
+    "Subject 6",
+    "Subject 7"
+];
+
+document.getElementById("roll").textContent =
+    sessionStorage.getItem("rollNumber");
+
+document.getElementById("year").textContent =
+    sessionStorage.getItem("year");
+
+let completed = JSON.parse(
+    sessionStorage.getItem("completed") || "[]"
+);
+
+function displaySubjects() {
+
+    const list = document.getElementById("subjectList");
+    list.innerHTML = "";
+
+    subjects.forEach((subject, index) => {
+
+        const number = index + 1;
+        const isDone = completed.includes(number);
+
+        const card = document.createElement("a");
+
+        card.href = "feedback.html?subject=" + number;
+        card.className = "subject-card";
+
+        card.innerHTML = `
+            <span class="subject-icon">📘</span>
+            <h3>${subject}</h3>
+            <span class="${isDone ? 'completed' : 'pending'}">
+                ${isDone ? '✓ Completed' : 'Give Feedback →'}
+            </span>
+        `;
+
+        list.appendChild(card);
+    });
+
+    document.getElementById("progress").textContent =
+        "Completed: " + completed.length + " / 7 Subjects";
+
+    if (completed.length === 7) {
+        document.getElementById("finishButton").style.display = "block";
+    }
+}
+
+document.getElementById("finishButton").addEventListener("click", function() {
+    window.location.href = "success.html";
+});
+
+displaySubjects();
+</script>
+
+</body>
+</html>
